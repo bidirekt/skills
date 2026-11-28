@@ -1,6 +1,6 @@
 ---
 name: bidirekt
-description: "Write and update a service's Bidirekt contract files (contracts/*.yaml) from its code, for REST and GraphQL, or the TypeScript SDK, PHP SDK or Go SDK annotations that generate them, and fix them from a can-i-deploy report. Use when the user mentions Bidirekt, contract files, provides/consumes, a GraphQL subgraph or consumer, or a can-i-deploy failure."
+description: "Write and update a service's Bidirekt contract files (the contracts/ folder) from its code, for REST and GraphQL, or the TypeScript SDK, PHP SDK or Go SDK annotations that generate them, and fix them from a can-i-deploy report. Use when the user mentions Bidirekt, contract files, provides/consumes, a GraphQL subgraph or consumer, or a can-i-deploy failure."
 ---
 
 # Bidirekt contracts
@@ -73,7 +73,7 @@ Write them as llms.txt says. When the code does something llms.txt has no way to
 
 Write `optional` and `nullable` from what the code does, following the rule for modeling null and absence in llms.txt, never from the declared type. With the SDK, the declared type is where each field starts, and the annotation's `type`, `optional` and `nullable` options apply this rule where the code differs from it. When the type says nullable or optional but no code path produces `null` or leaves the key out, write neither and tell the engineer the type is wider than the code. When the code does not let you know, ask.
 
-Folder: `contracts/`, or the folder the project already uses for contracts (for example, where the files its CI passes to the CLI live). A GraphQL provider's schema files stay where the code keeps them, and are passed by their paths. A folder passed to the CLI sends its `.graphql`, `.graphqls` and `.gql` files too, so the client's GraphQL operations (the queries and fragments the code sends) never go in the contracts folder: the broker refuses them with `holds client operations; publish expects the GraphQL schema`.
+Folder: `contracts/` at the service's root, or `<service>/contracts/` when the project holds several services (`api/contracts/`). The CLI reads a folder only when it is named `contracts`, and with no file argument it reads the `contracts/` folder of the current directory. Never pass the CLI a folder with another name, or a subfolder of `contracts/` alone: when the project already keeps contract files in a folder with another name, pass them by name and tell the engineer they belong in `contracts/`. A GraphQL provider's schema files stay where the code keeps them, and are passed by their paths beside the folder (`contracts/ src/schema.graphql`). The `contracts/` folder sends its `.graphql`, `.graphqls` and `.gql` files too, so the client's GraphQL operations (the queries and fragments the code sends) never go in the contracts folder: the broker refuses them with `holds client operations; publish expects the GraphQL schema`.
 
 How to organize the files (recommendations, not rules):
 
@@ -104,7 +104,7 @@ If the local validation answers that the service's own participant does not exis
 
 ## 7. Finish
 
-List the files written or changed, every removal, every warning and every request for a counterpart. When the local validation ran without an environment, say that it checked only the files, and that the comparison with what is deployed was not done. When a contract file changed, end the answer with the next command to run: the command from llms.txt that stores the contract in the broker, with the participant and the files (the GraphQL schema files too, when the service serves one), and the version as a placeholder (or the one the project's CI uses). With the SDK, list the code files changed, and put the command that generates the contract before the one that stores it.
+List the files written or changed, every removal, every warning and every request for a counterpart. When the local validation ran without an environment, say that it checked only the files, and that the comparison with what is deployed was not done. When a contract file changed, end the answer with the next command to run: the command from llms.txt that stores the contract in the broker, with the participant and the files: no file argument when every contract file is in the `contracts/` folder of the directory it runs in; otherwise the folder's path and, when the service serves a GraphQL schema kept outside it, the schema files beside it (`contracts/ src/schema.graphql`), and the version as a placeholder (or the one the project's CI uses). With the SDK, list the code files changed, and put the command that generates the contract before the one that stores it.
 
 ## 8. Fix the contract from a deploy-check report
 
