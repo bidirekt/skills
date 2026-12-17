@@ -96,7 +96,7 @@ When the contract files already exist, edit them in place; never regenerate a fi
 ## 6. Check the changes
 
 1. Run the participant list and check every provider name under `consumes` against it, as in step 3 (a graph name is not in it).
-2. Run the local validation on the files, with the service's GraphQL schema files when it serves one: it checks them and, with the participant and an environment, compares them with what is deployed there. Pass the participant and the environment settled in step 3, or neither when there is no environment.
+2. Run the local validation on the `contracts/` folder, with the service's GraphQL schema files kept outside it when it serves one: it checks them and, with the participant and an environment, compares them with what is deployed there. Pass the participant and the environment settled in step 3, or neither when there is no environment.
 3. Fix the contract from what they answer, as llms.txt explains, deciding each break line as in step 8, and run both again until the validation passes.
 
 Stop looping when the only fix left contradicts the code: tell the engineer that either the code changes or the counterpart is asked, and write the request as in step 8. Stop too when the only breaks left are the expected ones of a new provider (step 3), and report them.
